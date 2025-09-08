@@ -3,3 +3,13 @@
 *::after {
   box-sizing: border-box;
 }
+
+.container {
+  height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 3fr;
+}
+
+.projects {
+  list-style: none;
+}
