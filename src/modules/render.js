@@ -1,19 +1,16 @@
-import { projectsArray } from "./storage";
-
 function renderProjectSelect(projectsArray) {
   const projectSelect = document.querySelector("#project-select");
   projectSelect.innerHTML = "";
   projectsArray.forEach((project) => {
     const option = document.createElement("option");
-
-    option.setAttribute("value", "project-select");
+    option.setAttribute("value", project.name);
     option.innerText = project.name;
 
     projectSelect.append(option);
   });
 }
 
-function renderProjects() {
+function renderProjects(projectsArray) {
   const projects = document.querySelector(".projects");
   projects.innerHTML = "";
 
@@ -23,8 +20,13 @@ function renderProjects() {
 
     projectItem.classList.add("project-item");
     projectBtn.classList.add("project-btn");
-
+    projectBtn.dataset.projectId = project.id;
     projectBtn.innerText = project.name;
+
+    projectBtn.addEventListener("click", () => {
+      renderTodos(project);
+    });
+
     projectItem.appendChild(projectBtn);
     projects.appendChild(projectItem);
   });

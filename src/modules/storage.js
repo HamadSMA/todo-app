@@ -1,4 +1,1 @@
-const projectsArray = [];
-const allTodos = [];
-
-export { projectsArray, allTodos };
+export const projectsArray = [];
