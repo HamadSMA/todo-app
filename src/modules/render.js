@@ -1,3 +1,5 @@
+import { deletedTodosArray } from "./storage";
+import { deleteTodo } from "./../index.js";
 function renderProjectSelect(projectsArray) {
   const projectSelect = document.querySelector("#project-select");
   projectSelect.innerHTML = "";
@@ -35,7 +37,8 @@ function renderProjects(projectsArray) {
 function renderTodos(project) {
   const todoList = document.querySelector(".todo-list");
   todoList.innerHTML = "";
-  project.todos.forEach((todo) => {
+  const todosArray = project.todos;
+  todosArray.forEach((todo) => {
     const todoItem = document.createElement("li");
     const todoTitle = document.createElement("h2");
     const todoDescription = document.createElement("p");
@@ -49,6 +52,8 @@ function renderTodos(project) {
     todoPriority.classList.add("todo-priority");
     editBtn.classList.add("edit-btn");
     deleteBtn.classList.add("delete-btn");
+    editBtn.dataset.todoId = todo.id;
+    deleteBtn.dataset.todoId = todo.id;
 
     todoTitle.innerText = todo.title;
     todoDescription.innerText = todo.description;
@@ -56,6 +61,12 @@ function renderTodos(project) {
     editBtn.innerText = "Edit";
     deleteBtn.innerHTML = "Delete";
 
+    // editBtn.addEventListener("click", () => {});
+
+    deleteBtn.addEventListener("click", () => {
+      deleteTodo(todosArray, todo.id);
+      renderTodos(project);
+    });
     todoItem.append(
       todoTitle,
       todoDescription,
